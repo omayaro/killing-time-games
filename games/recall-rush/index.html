@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recall Rush - JavaScript Games</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="styles/game.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <button class="back-button" onclick="goBack()">← Back</button>
+            <h1 class="game-title">
+                <span class="title-icon">🧠</span>
+                RECALL RUSH
+            </h1>
+            <div class="header-spacer"></div>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-area">
+            <!-- Level Selection Screen -->
+            <div id="level-screen" class="screen active">
+                <div class="level-content">
+                    <div class="game-icon-large">🧠</div>
+                    <h2>Memory Challenge</h2>
+                    <p class="game-instruction">
+                        Match pairs of cards by remembering their positions.<br>
+                        <strong>Choose your difficulty level!</strong>
+                    </p>
+                    
+                    <div class="stats-display">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Score</span>
+                            <span class="stat-value" id="best-score">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average Score</span>
+                            <span class="stat-value" id="avg-score">--</span>
+                        </div>
+                    </div>
+
+                    <div class="level-selection">
+                        <h3>Select Level</h3>
+                        <div class="level-grid">
+                            <button class="level-button" onclick="startGame(1)" data-level="1">
+                                <div class="level-number">1</div>
+                                <div class="level-info">5×5 Grid</div>
+                                <div class="level-pairs">12 Pairs</div>
+                            </button>
+                            <button class="level-button" onclick="startGame(2)" data-level="2">
+                                <div class="level-number">2</div>
+                                <div class="level-info">6×6 Grid</div>
+                                <div class="level-pairs">18 Pairs</div>
+                            </button>
+                            <button class="level-button" onclick="startGame(3)" data-level="3">
+                                <div class="level-number">3</div>
+                                <div class="level-info">7×7 Grid</div>
+                                <div class="level-pairs">24 Pairs</div>
+                            </button>
+                            <button class="level-button" onclick="startGame(4)" data-level="4">
+                                <div class="level-number">4</div>
+                                <div class="level-info">8×8 Grid</div>
+                                <div class="level-pairs">32 Pairs</div>
+                            </button>
+                            <button class="level-button" onclick="startGame(5)" data-level="5">
+                                <div class="level-number">5</div>
+                                <div class="level-info">9×9 Grid</div>
+                                <div class="level-pairs">40 Pairs</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="screen">
+                <div class="game-content">
+                    <div class="game-stats">
+                        <div class="stat-display">
+                            <span class="stat-label">Level:</span>
+                            <span class="stat-value" id="current-level">1</span>
+                        </div>
+                        <div class="stat-display">
+                            <span class="stat-label">Moves:</span>
+                            <span class="stat-value" id="move-count">0</span>
+                        </div>
+                        <div class="stat-display">
+                            <span class="stat-label">Time:</span>
+                            <span class="stat-value" id="timer">00:00</span>
+                        </div>
+                        <div class="stat-display">
+                            <span class="stat-label">Pairs Found:</span>
+                            <span class="stat-value" id="pairs-found">0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="cards-container" id="cards-container">
+                        <!-- Cards will be generated here -->
+                    </div>
+                    
+                    <div class="game-controls">
+                        <button class="control-button" onclick="resetGame()">Reset</button>
+                        <button class="control-button" onclick="goBack()">Home</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen">
+                <div class="result-content">
+                    <div class="result-icon">🎉</div>
+                    <h3>Level Complete!</h3>
+                    <div class="result-stats">
+                        <div class="stat-row">
+                            <span>Level:</span>
+                            <span id="result-level">1</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Time:</span>
+                            <span id="result-time">00:00</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Moves:</span>
+                            <span id="result-moves">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Score:</span>
+                            <span id="result-score">0</span>
+                        </div>
+                    </div>
+                    <div class="result-message" id="result-message">Great job!</div>
+                    <div class="result-buttons">
+                        <button class="retry-button" onclick="showLevelSelection()">Play Again</button>
+                        <button class="next-button" onclick="nextLevel()">Next Level</button>
+                        <button class="home-button" onclick="goBack()">Home</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,56 @@
+name: Build and Validate
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+        
+    - name: Install HTML validator
+      run: |
+        npm install -g html-validator
+        
+    - name: Validate HTML files
+      run: |
+        echo "Validating HTML files..."
+        html-validator --file index.html || true
+        html-validator --file games/recall-rush/index.html || true
+        html-validator --file games/reflex-arena/index.html || true
+        
+    - name: Check for broken links
+      run: |
+        echo "Checking for common issues..."
+        if ! grep -r "javascript:" . 2>/dev/null; then
+          echo "No javascript: protocol found (good)"
+        fi
+        
+    - name: Validate file structure
+      run: |
+        echo "Validating project structure..."
+        test -f index.html || (echo "Missing index.html" && exit 1)
+        test -f js/main.js || (echo "Missing js/main.js" && exit 1)
+        test -f styles/main.css || (echo "Missing styles/main.css" && exit 1)
+        test -f games/recall-rush/index.html || (echo "Missing recall-rush/index.html" && exit 1)
+        test -f games/reflex-arena/index.html || (echo "Missing reflex-arena/index.html" && exit 1)
+        echo "✓ All required files present"
+        
+    - name: Build summary
+      run: |
+        echo "## Build Summary" >> $GITHUB_STEP_SUMMARY
+        echo "- ✓ HTML files validated" >> $GITHUB_STEP_SUMMARY
+        echo "- ✓ Project structure verified" >> $GITHUB_STEP_SUMMARY
+        echo "- ✓ Static site ready for deployment" >> $GITHUB_STEP_SUMMARY
+

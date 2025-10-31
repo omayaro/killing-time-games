@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflex Arena - JavaScript Games</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="styles/game.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <button class="back-button" onclick="goBack()">← Back</button>
+            <h1 class="game-title">
+                <span class="title-icon">⚡</span>
+                REFLEX ARENA
+            </h1>
+            <div class="header-spacer"></div>
+        </header>
+
+        <!-- Game Area -->
+        <main class="game-area">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <div class="start-content">
+                    <div class="game-icon-large">⚡</div>
+                    <h2>Reaction Speed Test</h2>
+                    <p class="game-instruction">
+                        When the screen turns green,<br>
+                        <strong>click as fast as you can!</strong>
+                    </p>
+                    <div class="stats-display">
+                        <div class="stat-item">
+                            <span class="stat-label">Best Time</span>
+                            <span class="stat-value" id="best-time">--</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Average Time</span>
+                            <span class="stat-value" id="avg-time">--</span>
+                        </div>
+                    </div>
+                    <button class="start-button" onclick="startGame()">
+                        Start Game
+                    </button>
+                </div>
+            </div>
+
+            <!-- Waiting Screen -->
+            <div id="waiting-screen" class="screen">
+                <div class="waiting-content">
+                    <div class="waiting-circle">
+                        <div class="waiting-text">Get ready...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="game-screen" class="screen">
+                <div class="game-content">
+                    <div class="click-area" id="click-area" onclick="handleClick()">
+                        <div class="click-text">Click!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="screen">
+                <div class="result-content">
+                    <div class="result-icon">🎯</div>
+                    <h3>Reaction Time</h3>
+                    <div class="result-time" id="result-time">0.000s</div>
+                    <div class="result-message" id="result-message">Good reaction!</div>
+                    <div class="result-stats">
+                        <div class="stat-row">
+                            <span>This Time:</span>
+                            <span id="current-time">0.000s</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Best Time:</span>
+                            <span id="best-time-result">--</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Average Time:</span>
+                            <span id="avg-time-result">--</span>
+                        </div>
+                    </div>
+                    <div class="result-buttons">
+                        <button class="retry-button" onclick="startGame()">Try Again</button>
+                        <button class="home-button" onclick="goBack()">Home</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+/* Recall Rush Game Styles */
+.game-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Game Header */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.back-button {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-family: 'Fredoka', cursive;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.back-button:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateX(-5px);
+}
+
+.game-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-icon {
+    font-size: 2.5rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.header-spacer {
+    width: 100px;
+}
+
+/* Game Area */
+.game-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 800px;
+    text-align: center;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* Level Selection Screen */
+.level-content {
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.game-icon-large {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.level-content h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.game-instruction {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.stats-display {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 15px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Level Selection */
+.level-selection h3 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.level-button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Fredoka', cursive;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.level-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.level-number {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.level-info {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.level-pairs {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Game Screen */
+.game-content {
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+}
+
+.stat-display .stat-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-bottom: 3px;
+}
+
+.stat-display .stat-value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Cards Container */
+.cards-container {
+    display: grid;
+    gap: 8px;
+    margin: 20px auto;
+    max-width: 100%;
+    justify-content: center;
+}
+
+/* Level-specific grid sizes */
+.cards-container.level-1 {
+    grid-template-columns: repeat(5, 1fr);
+    max-width: 400px;
+}
+
+.cards-container.level-2 {
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 480px;
+}
+
+.cards-container.level-3 {
+    grid-template-columns: repeat(7, 1fr);
+    max-width: 560px;
+}
+
+.cards-container.level-4 {
+    grid-template-columns: repeat(8, 1fr);
+    max-width: 640px;
+}
+
+.cards-container.level-5 {
+    grid-template-columns: repeat(9, 1fr);
+    max-width: 720px;
+}
+
+/* Card Styles */
+.memory-card {
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.memory-card:hover {
+    transform: scale(1.05);
+}
+
+.memory-card.flipped {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+    background: linear-gradient(45deg, #ff6b6b, #ffa500);
+    animation: matchPulse 0.6s ease-in-out;
+}
+
+.memory-card.wrong {
+    background: linear-gradient(45deg, #ff4757, #ff3838);
+    animation: wrongShake 0.6s ease-in-out;
+}
+
+@keyframes matchPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes wrongShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Game Controls */
+.game-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.control-button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-family: 'Fredoka', cursive;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1rem;
+    background: rgba(102, 126, 234, 0.1);
+    color: #333;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+}
+
+.control-button:hover {
+    background: rgba(102, 126, 234, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Result Screen */
+.result-content {
+    background: rgba(255,255,255,0.95);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.result-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.result-content h3 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.result-stats {
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.stat-row:last-child {
+    margin-bottom: 0;
+}
+
+.result-message {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.result-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.retry-button, .next-button, .home-button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-family: 'Fredoka', cursive;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    font-size: 1rem;
+}
+
+.retry-button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.next-button {
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.home-button {
+    background: rgba(255,255,255,0.8);
+    color: #333;
+    border: 2px solid #ddd;
+}
+
+.retry-button:hover, .next-button:hover {
+    transform: translateY(-2px);
+}
+
+.home-button:hover {
+    background: rgba(255,255,255,1);
+    transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-header {
+        padding: 15px;
+    }
+    
+    .game-title {
+        font-size: 1.5rem;
+    }
+    
+    .title-icon {
+        font-size: 2rem;
+    }
+    
+    .header-spacer {
+        width: 80px;
+    }
+    
+    .game-area {
+        padding: 15px;
+    }
+    
+    .level-content, .game-content, .result-content {
+        padding: 25px 15px;
+    }
+    
+    .game-icon-large {
+        font-size: 4rem;
+    }
+    
+    .level-content h2 {
+        font-size: 2rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .level-button {
+        padding: 15px;
+    }
+    
+    .level-number {
+        font-size: 1.5rem;
+    }
+    
+    .game-stats {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .stat-display {
+        flex-direction: row;
+        justify-content: space-between;
+        min-width: auto;
+    }
+    
+    .memory-card {
+        font-size: 1.5rem;
+    }
+    
+    .result-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .retry-button, .next-button, .home-button {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 1.2rem;
+    }
+    
+    .title-icon {
+        font-size: 1.5rem;
+    }
+    
+    .level-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    .game-instruction {
+        font-size: 1rem;
+    }
+    
+    .level-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .memory-card {
+        font-size: 1.2rem;
+    }
+    
+    .cards-container.level-1 {
+        max-width: 300px;
+    }
+    
+    .cards-container.level-2 {
+        max-width: 360px;
+    }
+    
+    .cards-container.level-3 {
+        max-width: 420px;
+    }
+    
+    .cards-container.level-4 {
+        max-width: 480px;
+    }
+    
+    .cards-container.level-5 {
+        max-width: 540px;
+    }
+}
+
